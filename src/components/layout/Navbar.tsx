@@ -18,9 +18,9 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 lg:px-12">
         <Link to="/" aria-label="NOVEUR home">
           <img
-            src="/images/noveur-logo.jpg"
+            src="/images/noveur-logo.png"
             alt="NOVEUR Marketing Agency"
-            className="h-10 w-auto object-contain"
+            className="h-15 w-auto object-contain"
           />
         </Link>
 

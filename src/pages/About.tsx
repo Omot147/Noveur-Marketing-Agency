@@ -1,7 +1,6 @@
 
 import { motion } from "motion/react";
 import {
-  ArrowRight,
   ArrowUpRight,
   Lightbulb,
   Target,

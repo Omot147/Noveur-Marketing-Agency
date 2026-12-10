@@ -1,6 +1,7 @@
 
 import { motion } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Hero() {
   return (
@@ -53,19 +54,19 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href="#services"
+            <Link
+              to="/services"
               className="inline-flex items-center gap-3 bg-[#f47721] px-7 py-4 text-sm font-semibold text-white transition-all hover:bg-white hover:text-black"
             >
               Explore Our Services <ArrowUpRight size={18} />
-            </a>
+            </Link>
 
-            <a
-              href="#about"
+            <Link
+              to="/about"
               className="inline-flex items-center gap-3 border border-white/40 px-7 py-4 text-sm font-semibold text-white transition-all hover:border-[#f47721] hover:text-[#f47721]"
             >
               Discover NOVEUR
-            </a>
+            </Link>
           </div>
         </motion.div>
 
