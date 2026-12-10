@@ -1,0 +1,14 @@
+
+:root {
+  --color-black: #101010;
+  --color-charcoal: #191919;
+  --color-white: #ffffff;
+  --color-orange: #f47721;
+  --color-muted: #a3a3a3;
+  --color-light: #f5f5f3;
+
+  --font-heading: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --container-width: 1280px;
+}
