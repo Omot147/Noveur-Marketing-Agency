@@ -1,6 +1,7 @@
 
 import { useState, type FormEvent } from "react";
 import { motion } from "motion/react";
+import emailjs from "@emailjs/browser";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -8,11 +9,9 @@ import {
   Phone,
   MapPin,
   Send,
+  LoaderCircle,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-
-// Replace this with the client's real email before launch.
-const contactEmail = "REPLACE_WITH_CLIENT_EMAIL";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -27,23 +26,56 @@ export default function Contact() {
     message: "",
   });
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [isSending, setIsSending] = useState(false);
+  const [feedback, setFeedback] = useState({
+    type: "",
+    message: "",
+  });
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (contactEmail === "REPLACE_WITH_CLIENT_EMAIL") {
-      alert("Please add the agency's email address before using this form.");
-      return;
+    if (isSending) return;
+
+    setIsSending(true);
+    setFeedback({ type: "", message: "" });
+
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          name: formData.name,
+          email: formData.email,
+          service: formData.service,
+          message: formData.message,
+        },
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      );
+
+      setFeedback({
+        type: "success",
+        message: "Thank you! Your enquiry has been sent successfully. We'll be in touch soon.",
+      });
+
+      setFormData({
+        name: "",
+        email: "",
+        service: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Email submission failed:", error);
+
+      setFeedback({
+        type: "error",
+        message: "Sorry, your message could not be sent. Please try again or email us directly.",
+      });
+    } finally {
+      setIsSending(false);
     }
-
-    const subject = encodeURIComponent(
-      `Website enquiry from ${formData.name}`
-    );
-
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nService: ${formData.service}\n\nMessage:\n${formData.message}`
-    );
-
-    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -127,9 +159,12 @@ export default function Contact() {
                 </span>
                 <div>
                   <p className="text-sm text-white/45">Email</p>
-                  <p className="mt-2 text-base font-medium">
-                    Agency email to be added
-                  </p>
+                  <a
+                    href="mailto:info.noveur@gmail.com"
+                    className="mt-2 block text-base font-medium transition-colors hover:text-[#f47721]"
+                  >
+                    info.noveur@gmail.com
+                  </a>
                 </div>
               </div>
 
@@ -139,9 +174,12 @@ export default function Contact() {
                 </span>
                 <div>
                   <p className="text-sm text-white/45">Phone</p>
-                  <p className="mt-2 text-base font-medium">
-                    Agency phone number to be added
-                  </p>
+                  <a
+                    href="tel:+2349067428767"
+                    className="mt-2 block text-base font-medium transition-colors hover:text-[#f47721]"
+                  >
+                    +234 - 9067428767
+                  </a>
                 </div>
               </div>
 
@@ -151,9 +189,7 @@ export default function Contact() {
                 </span>
                 <div>
                   <p className="text-sm text-white/45">Location</p>
-                  <p className="mt-2 text-base font-medium">
-                    Location to be confirmed
-                  </p>
+                  <p className="mt-2 text-base font-medium">Nigeria</p>
                 </div>
               </div>
             </div>
@@ -189,6 +225,8 @@ export default function Contact() {
                   id="name"
                   type="text"
                   required
+                  maxLength={100}
+                  autoComplete="name"
                   value={formData.name}
                   onChange={(event) =>
                     setFormData({ ...formData, name: event.target.value })
@@ -209,6 +247,8 @@ export default function Contact() {
                   id="email"
                   type="email"
                   required
+                  maxLength={150}
+                  autoComplete="email"
                   value={formData.email}
                   onChange={(event) =>
                     setFormData({ ...formData, email: event.target.value })
@@ -260,6 +300,7 @@ export default function Contact() {
                 <textarea
                   id="message"
                   required
+                  maxLength={3000}
                   rows={4}
                   value={formData.message}
                   onChange={(event) =>
@@ -270,17 +311,40 @@ export default function Contact() {
                 />
               </div>
 
+              {feedback.message && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={`text-sm leading-6 ${
+                    feedback.type === "success"
+                      ? "text-green-400"
+                      : "text-red-400"
+                  }`}
+                >
+                  {feedback.message}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-3 bg-[#f47721] px-7 py-5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-black sm:w-auto"
+                disabled={isSending}
+                className="inline-flex w-full items-center justify-center gap-3 bg-[#f47721] px-7 py-5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
-                Send enquiry
-                <Send size={16} />
+                {isSending ? (
+                  <>
+                    Sending...
+                    <LoaderCircle size={16} className="animate-spin" />
+                  </>
+                ) : (
+                  <>
+                    Send enquiry
+                    <Send size={16} />
+                  </>
+                )}
               </button>
 
               <p className="text-xs leading-6 text-white/35">
-                Submitting this form opens your email application with your
-                enquiry prepared. No information is stored on this website.
+                Your enquiry will be sent directly to the NOVEUR team.
               </p>
             </form>
           </motion.div>
