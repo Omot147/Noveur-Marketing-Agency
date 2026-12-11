@@ -19,7 +19,7 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#101010] px-6 pb-8 pt-16 text-white lg:px-12">
+    <footer id="welcome" className="border-t border-white/10 bg-[#101010] px-6 pb-8 pt-16 text-white lg:px-12">
       <div className="mx-auto max-w-[1280px]">
 
         <div className="grid gap-12 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-4">
