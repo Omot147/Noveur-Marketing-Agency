@@ -10,20 +10,29 @@ import {
 import { ArrowUpRight } from "lucide-react";
 
 const socialLinks = [
-  { name: "Instagram", icon: FaInstagram },
-  { name: "Facebook", icon: FaFacebookF },
-  { name: "LinkedIn", icon: FaLinkedinIn },
-  { name: "TikTok", icon: FaTiktok },
-  { name: "X", icon: FaXTwitter },
+  {
+    name: "Instagram",
+    icon: FaInstagram,
+    url: "https://www.instagram.com/noveur_agency?jplx=enBxdnU1en1rc3Vu",
+  },
+  {
+    name: "Facebook",
+    icon: FaFacebookF,
+    url: "https://www.facebook.com/share/1EKzUh4JbK/",
+  },
+  { name: "LinkedIn", icon: FaLinkedinIn, url: "" },
+  { name: "TikTok", icon: FaTiktok, url: "" },
+  { name: "X", icon: FaXTwitter, url: "https://x.com/NoveurAgency" },
 ];
 
 export default function Footer() {
   return (
-    <footer id="welcome" className="border-t border-white/10 bg-[#101010] px-6 pb-8 pt-16 text-white lg:px-12">
+    <footer
+      id="welcome"
+      className="border-t border-white/10 bg-[#101010] px-6 pb-8 pt-16 text-white lg:px-12"
+    >
       <div className="mx-auto max-w-[1280px]">
-
         <div className="grid gap-12 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-4">
-
           {/* BRAND */}
           <div className="lg:col-span-2">
             <Link to="/" aria-label="NOVEUR home">
@@ -70,20 +79,33 @@ export default function Footer() {
             </h3>
 
             <div className="flex flex-wrap gap-3">
-              {socialLinks.map(({ name, icon: Icon }) => (
-                <span
-                  key={name}
-                  title={`${name} — coming soon`}
-                  aria-label={`${name} — coming soon`}
-                  className="flex h-11 w-11 cursor-default items-center justify-center border border-white/15 text-white/65 transition-all duration-300 hover:border-[#f47721] hover:text-[#f47721]"
-                >
-                  <Icon size={17} />
-                </span>
-              ))}
+              {socialLinks.map(({ name, icon: Icon, url }) =>
+                url ? (
+                  <a
+                    key={name}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit NOVEUR on ${name}`}
+                    className="flex h-11 w-11 items-center justify-center border border-white/15 text-white/65 transition-all duration-300 hover:border-[#f47721] hover:text-[#f47721]"
+                  >
+                    <Icon size={17} />
+                  </a>
+                ) : (
+                  <span
+                    key={name}
+                    title={`${name} — coming soon`}
+                    aria-label={`${name} — coming soon`}
+                    className="flex h-11 w-11 items-center justify-center border border-white/15 text-white/35"
+                  >
+                    <Icon size={17} />
+                  </span>
+                )
+              )}
             </div>
 
             <p className="mt-5 text-xs leading-6 text-white/35">
-              Our social media links to connect with us.
+              Connect with NOVEUR on social media.
             </p>
           </div>
         </div>
@@ -96,7 +118,6 @@ export default function Footer() {
 
           <p>Designed to move businesses forward.</p>
         </div>
-
       </div>
     </footer>
   );
