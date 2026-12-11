@@ -178,7 +178,7 @@ export default function Contact() {
                     href="tel:+2349067428767"
                     className="mt-2 block text-base font-medium transition-colors hover:text-[#f47721]"
                   >
-                    +234 - 9067428767
+                    +1-0000000000
                   </a>
                 </div>
               </div>
@@ -189,7 +189,7 @@ export default function Contact() {
                 </span>
                 <div>
                   <p className="text-sm text-white/45">Location</p>
-                  <p className="mt-2 text-base font-medium">Nigeria</p>
+                  <p className="mt-2 text-base font-medium">United States</p>
                 </div>
               </div>
             </div>
