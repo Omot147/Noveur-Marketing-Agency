@@ -9,15 +9,34 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-[760px] items-center overflow-hidden bg-[#101010] md:min-h-screen"
     >
-{/* Background image */}
-<div className="absolute inset-0 overflow-hidden">
-  <img
-    src="/images/home/hero-background.jpg"
-    alt=""
-    fetchPriority="high"
-    className="h-full w-full object-cover object-center"
-  />
-</div>
+      {/* Responsive Background */}
+
+      <div className="absolute inset-0 overflow-hidden">
+
+        {/* Mobile and tablet: Image */}
+        <img
+          src="/images/home/hero-background.jpg"
+          alt=""
+          fetchPriority="high"
+          className="block h-full w-full object-cover object-center lg:hidden"
+        />
+
+        {/* Laptop and desktop: Video */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="hidden h-full w-full object-cover object-center lg:block"
+        >
+          <source
+            src="/videos/noveur-hero.mp4"
+            type="video/mp4"
+          />
+        </video>
+
+      </div>
 
       {/* Dark overlays */}
       <div className="absolute inset-0 bg-black/45" />
