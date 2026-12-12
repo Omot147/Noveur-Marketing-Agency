@@ -1,32 +1,49 @@
 
 import { motion } from "motion/react";
-import { ArrowUpRight, ArrowRight, Clock3 } from "lucide-react";
+import { ArrowUpRight, Clock3 } from "lucide-react";
 import { Link } from "react-router-dom";
+
+const featuredArticle = {
+  category: "Brand Strategy",
+  title: "What Is Branding? How to Build a Brand People Love",
+  excerpt:
+    "Discover why a strong brand goes beyond a logo or colour palette, and how positioning, personality, values and consistency shape the way people experience your business.",
+  image: "/images/blog/featured-article.jpg",
+  publisher: "HubSpot",
+  readTime: "External guide",
+  url: "https://blog.hubspot.com/marketing/branding",
+};
 
 const articles = [
   {
-    category: "Web Design",
-    title: "Why Your Website Is More Than Just a Digital Address",
+    category: "SEO & Web",
+    title: "SEO Starter Guide: The Basics",
     excerpt:
-      "A good website does more than look attractive. It communicates your value, builds trust and helps turn visitors into customers.",
+      "Learn how search engines discover, understand and present your website, with practical guidance on making your content easier to find.",
     image: "/images/blog/article-1.jpg",
-    readTime: "5 min read",
+    publisher: "Google Search Central",
+    readTime: "Official guide",
+    url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
   },
   {
     category: "Social Media",
-    title: "Creating a Social Media Presence That People Remember",
+    title: "Social Media Marketing for Small Businesses",
     excerpt:
-      "Discover why consistency, creativity and a clear brand voice matter when building a recognisable online presence.",
+      "Explore practical ways to choose the right platforms, understand your audience, plan content and measure your social media performance.",
     image: "/images/blog/article-2.jpg",
-    readTime: "4 min read",
+    publisher: "Meta for Business",
+    readTime: "Practical guide",
+    url: "https://business.facebook.com/business/resources/mb-social-media-marketing",
   },
   {
     category: "Digital Marketing",
-    title: "Making Your Advertising Budget Work Smarter",
+    title: "Measure Your Advertising Results",
     excerpt:
-      "A thoughtful campaign starts with understanding your audience, choosing the right channels and measuring what matters.",
+      "Understand how to measure campaign performance and choose the metrics that matter most to your advertising goals.",
     image: "/images/blog/article-3.jpg",
-    readTime: "6 min read",
+    publisher: "Google Ads Help",
+    readTime: "Official guide",
+    url: "https://support.google.com/google-ads/answer/6172626",
   },
 ];
 
@@ -71,7 +88,7 @@ export default function Blog() {
             </h1>
 
             <p className="mt-7 max-w-xl text-base leading-8 text-white/70 md:text-lg">
-              Thoughts, insights and practical perspectives on creativity,
+              Thoughts, insights and useful resources on creativity,
               technology and the ever-changing world of digital marketing.
             </p>
           </motion.div>
@@ -87,9 +104,10 @@ export default function Blog() {
                 Editor's pick
               </p>
               <h2 className="text-3xl font-semibold md:text-4xl">
-                Featured story
+                Featured resource
               </h2>
             </div>
+
             <span className="hidden text-sm text-white/40 sm:block">
               01 / Featured
             </span>
@@ -104,38 +122,41 @@ export default function Blog() {
           >
             <div className="min-h-[300px] overflow-hidden md:min-h-[480px]">
               <img
-                src="/images/blog/featured-article.jpg"
-                alt="Creative team planning a marketing strategy"
+                src={featuredArticle.image}
+                alt="Brand strategy and identity"
                 className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
 
             <div className="flex flex-col justify-center p-8 md:p-12 lg:p-16">
               <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-[#f47721]">
-                Brand Strategy
+                {featuredArticle.category}
               </p>
 
               <h3 className="text-3xl font-semibold leading-tight md:text-4xl">
-                Building a Brand That Stands Out in a Crowded Digital World
+                {featuredArticle.title}
               </h3>
 
               <p className="mt-6 leading-8 text-white/55">
-                Your brand is more than a logo or a colour palette. It is the
-                experience people associate with your business. Explore the
-                foundations of creating a brand people can recognise and trust.
+                {featuredArticle.excerpt}
               </p>
 
               <div className="mt-9 flex items-center gap-2 text-sm text-white/45">
                 <Clock3 size={15} />
-                <span>6 min read</span>
+                <span>{featuredArticle.readTime}</span>
+                <span>·</span>
+                <span>{featuredArticle.publisher}</span>
               </div>
 
-              <div className="mt-8">
-                <span className="inline-flex items-center gap-3 text-sm font-semibold text-[#f47721]">
-                  Featured article
-                  <ArrowUpRight size={18} />
-                </span>
-              </div>
+              <a
+                href={featuredArticle.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex w-fit items-center gap-3 text-sm font-semibold text-[#f47721] transition-colors hover:text-white"
+              >
+                Read original article
+                <ArrowUpRight size={18} />
+              </a>
             </div>
           </motion.div>
         </div>
@@ -155,8 +176,8 @@ export default function Blog() {
             </div>
 
             <p className="max-w-md text-sm leading-7 text-black/55">
-              Useful ideas and perspectives to help you understand the
-              opportunities shaping today's digital landscape.
+              Handpicked articles, expert insights and useful resources
+              from across the digital marketing industry.
             </p>
           </div>
 
@@ -183,6 +204,7 @@ export default function Blog() {
                   <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#f47721]">
                     {article.category}
                   </span>
+
                   <span className="flex items-center gap-1 text-xs text-black/45">
                     <Clock3 size={13} />
                     {article.readTime}
@@ -197,10 +219,19 @@ export default function Blog() {
                   {article.excerpt}
                 </p>
 
-                <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#101010]">
-                  Article preview
-                  <ArrowRight size={17} className="text-[#f47721]" />
-                </div>
+                <p className="mt-5 text-xs font-medium text-black/45">
+                  Source: {article.publisher}
+                </p>
+
+                <a
+                  href={article.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#101010] transition-colors hover:text-[#f47721]"
+                >
+                  Read original article
+                  <ArrowUpRight size={17} className="text-[#f47721]" />
+                </a>
               </motion.article>
             ))}
           </div>
