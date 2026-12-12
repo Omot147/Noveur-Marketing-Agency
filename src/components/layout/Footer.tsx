@@ -20,8 +20,8 @@ const socialLinks = [
     icon: FaFacebookF,
     url: "https://www.facebook.com/share/1EKzUh4JbK/",
   },
-  { name: "LinkedIn", icon: FaLinkedinIn, url: "" },
-  { name: "TikTok", icon: FaTiktok, url: "" },
+  { name: "LinkedIn", icon: FaLinkedinIn, url: "https://www.linkedin.com/company/noveur-agency/" },
+  { name: "TikTok", icon: FaTiktok, url: "https://vm.tiktok.com/zs95k3f3hyf7p-xxQw2/" },
   { name: "X", icon: FaXTwitter, url: "https://x.com/NoveurAgency" },
 ];
 
